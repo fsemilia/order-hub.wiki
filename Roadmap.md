@@ -1,6 +1,6 @@
 # Roadmap
 
-Every known limitation is documented with an id in [limitations.md](https://github.com/fsemilia/order-hub/blob/main/docs/en/limitations.md). The roadmap picks the items with the highest impact; progress is tracked in the [Order Hub Roadmap](https://github.com/users/fsemilia/projects) project.
+Every known limitation is documented with an id in [limitations.md](https://github.com/fsemilia/order-hub/blob/main/docs/en/limitations.md). The roadmap picks the items with the highest impact; progress is tracked in the [Order Hub Roadmap](https://github.com/users/fsemilia/projects/2) board, where each item is a [roadmap issue](https://github.com/fsemilia/order-hub/issues?q=label%3Aroadmap) project.
 
 ## Next
 
