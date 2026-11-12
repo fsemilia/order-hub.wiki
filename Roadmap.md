@@ -26,5 +26,5 @@ Every known limitation is documented with an id in [limitations.md](https://gith
 
 ## Released
 
-- **Unreleased on `main`** — bring-your-own Anthropic key for the agent ([#26](https://github.com/fsemilia/order-hub/pull/26)); controls disabled until hydration and stable local E2E ([#27](https://github.com/fsemilia/order-hub/pull/27)).
+- **Unreleased on `main`** — bring-your-own Anthropic key for the agent ([#26](https://github.com/fsemilia/order-hub/pull/26)); controls disabled until hydration and stable local E2E ([#27](https://github.com/fsemilia/order-hub/pull/27)); docs follow-up ([#28](https://github.com/fsemilia/order-hub/pull/28)); `minimatch` security fix for the linter, GHSA-g3hv-75wg-m249 ([#29](https://github.com/fsemilia/order-hub/pull/29)).
 - **v1.0.0** (2026-11-11) — see the [changelog](https://github.com/fsemilia/order-hub/blob/main/CHANGELOG.md).
