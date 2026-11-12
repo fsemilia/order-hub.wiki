@@ -15,6 +15,8 @@ npm run dev                   # http://localhost:3000
 
 Demo login: `demo@orderhub.dev` / the `DEMO_PASSWORD` value in `.env`.
 
+To try the AI agent, paste your own Anthropic API key on the agent page. To use a server key instead, set `ANTHROPIC_API_KEY` and add your login email to `AGENT_OWNER_EMAILS` in `.env` (the demo user never uses the server key).
+
 Send a signed webhook to the local server:
 
 ```bash

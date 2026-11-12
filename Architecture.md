@@ -13,7 +13,7 @@ Details and status codes: [ADR 0003](https://github.com/fsemilia/order-hub/blob/
 
 ## Data model
 
-`Store` → `Customer`, `Order` (+ `OrderLineItem`), `Checkout`, `WebhookEvent`, `AgentRun`. Every Shopify id is unique **per store** (`storeId + shopifyId`). Money is `Decimal(12,2)` ([ADR 0002](https://github.com/fsemilia/order-hub/blob/main/docs/en/adr/0002-prisma-postgres-money.md)). Segments depend on "now", so they are derived at query time and never stored.
+`Store` → `Customer`, `Order` (+ `OrderLineItem`), `Checkout`, `WebhookEvent`, `AgentRun`, `AgentCredential`. Every Shopify id is unique **per store** (`storeId + shopifyId`). Money is `Decimal(12,2)` ([ADR 0002](https://github.com/fsemilia/order-hub/blob/main/docs/en/adr/0002-prisma-postgres-money.md)). Segments depend on "now", so they are derived at query time and never stored.
 
 ## Security and privacy
 
@@ -24,7 +24,13 @@ Details and status codes: [ADR 0003](https://github.com/fsemilia/order-hub/blob/
 
 ## AI agent
 
-Claude with four read-only tools (store overview, customer search, customer profile, abandoned checkouts), a per-user rolling 24-hour quota and an audit log of tokens and latency ([ADR 0005](https://github.com/fsemilia/order-hub/blob/main/docs/en/adr/0005-ai-agent.md), [agent guide](https://github.com/fsemilia/order-hub/blob/main/docs/en/agent.md)).
+Claude with four read-only tools (store overview, customer search, customer profile, abandoned checkouts) and an audit log of tokens and latency.
+
+- **Bring your own key**: each user saves their own Anthropic API key on the agent page. It is encrypted (AES-256-GCM) in `agent_credentials`, never returned or logged; the UI shows only the last 4 characters.
+- **Server key only for owners**: `ANTHROPIC_API_KEY` is used only by the emails in `AGENT_OWNER_EMAILS`, and only when they have no key of their own. The rolling 24-hour quota (`AGENT_DAILY_LIMIT`) applies only to runs on the server key.
+- **Shared demo account**: its key is bound to the session and deleted at sign-out, so the next visitor never sees or uses it.
+
+Details: [ADR 0005](https://github.com/fsemilia/order-hub/blob/main/docs/en/adr/0005-ai-agent.md), [agent guide](https://github.com/fsemilia/order-hub/blob/main/docs/en/agent.md).
 
 ## Multi-store and languages
 

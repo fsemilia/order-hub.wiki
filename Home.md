@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Live demo** | https://order-hub-lime.vercel.app (demo data; credentials on request) |
-| **Current version** | [v1.0.0](https://github.com/fsemilia/order-hub/releases/tag/v1.0.0) · [Changelog](https://github.com/fsemilia/order-hub/blob/main/CHANGELOG.md) |
+| **Current version** | [v1.0.0](https://github.com/fsemilia/order-hub/releases/tag/v1.0.0) + unreleased changes on `main` · [Changelog](https://github.com/fsemilia/order-hub/blob/main/CHANGELOG.md) |
 | **Stack** | Next.js 16 · React 19 · TypeScript strict · Prisma 7 · PostgreSQL (Supabase) · Better Auth · Claude (Anthropic SDK) · Vercel |
 | **Languages** | UI and documentation in English, Português (pt-BR) and Italiano |
 
@@ -14,7 +14,7 @@
 - **Live orders** from Shopify webhooks, with status filter, search and a 15-second live refresh.
 - **Customer CRM**: LTV, average order value, order count and segments (new, returning, at risk, no purchases) derived at query time.
 - **Abandoned carts** from `checkouts/*` webhooks, with the Shopify recovery link.
-- **Retention agent**: Claude with four read-only tools; it sees first names and internal ids only (LGPD).
+- **Retention agent**: Claude with four read-only tools; it sees first names and internal ids only (LGPD). Each user brings their own Anthropic API key (stored encrypted); the server key is reserved for the owners.
 - **Multiple stores** with per-store encrypted webhook secrets, plus a seeded demo store.
 
 ## Wiki pages
